@@ -1,5 +1,14 @@
-<title>Install — hood-mcp</title>
-<meta name="description" content="Install hood-mcp in Claude Code, Claude Desktop, Cursor, or any stdio MCP client." />
+<title>Install hood-mcp in Claude Code, Claude Desktop or Cursor</title>
+<meta name="description" content="Install the hood-mcp Model Context Protocol server for Robinhood Chain in Claude Code, Claude Desktop, Cursor or any stdio MCP client, plus the opt-in trading server.">
+<link rel="canonical" href="https://nirholas.github.io/robinhood-chain-mcp/install.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="hood-mcp">
+<meta property="og:title" content="Install hood-mcp in Claude Code, Claude Desktop or Cursor">
+<meta property="og:description" content="Install hood-mcp in Claude Code, Claude Desktop, Cursor or any stdio MCP client.">
+<meta property="og:url" content="https://nirholas.github.io/robinhood-chain-mcp/install.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Install hood-mcp in Claude Code, Claude Desktop or Cursor">
+<meta name="twitter:description" content="Install hood-mcp in Claude Code, Claude Desktop, Cursor or any stdio MCP client.">
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏹</text></svg>" />
 <link rel="stylesheet" href="site.css" />
@@ -21,7 +30,7 @@
   <section style="border-top:none; padding-top:48px;">
     <h2 style="font-size:30px;">Install matrix</h2>
     <p class="section-lede">
-      No API key, wallet, or config needed for the data server. Requires Node ≥ 20.
+      No API key, wallet, or config needed for the data server. Requires Node ^22.20.0 || &gt;=24.5.0.
     </p>
   </section>
 
@@ -84,13 +93,13 @@
   <section>
     <h2>Trading server (opt-in)</h2>
     <p style="color:var(--text-dim)">
-      Separate binary, stdio only. Read the <a href="safety.html">safety model</a> first.
+      Separate binary of the hood-mcp package (launched with <code>-p hood-mcp</code>), stdio only. Read the <a href="safety.html">safety model</a> first.
     </p>
     <pre>{
   "mcpServers": {
     "hood-mcp-trading": {
       "command": "npx",
-      "args": ["-y", "hood-mcp-trading"],
+      "args": ["-y", "-p", "hood-mcp", "hood-mcp-trading"],
       "env": {
         "HOOD_MCP_ENABLE_TRADING": "1",
         "ROBINHOOD_CHAIN_PRIVATE_KEY": "0xYOUR_KEY",

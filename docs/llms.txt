@@ -1,0 +1,17 @@
+# hood-mcp
+
+> hood-mcp is an npm package of Model Context Protocol servers for Robinhood Chain (mainnet chain ID 4663): a read-only data server with 9 tools and an opt-in trading server with 4 tools, USD spend caps and a confirm gate. npm package: hood-mcp. Listed in the official MCP Registry as io.github.nirholas/hood-mcp.
+
+## Docs
+
+- [Install](https://nirholas.github.io/robinhood-chain-mcp/install.html): Claude Code, Claude Desktop, Cursor and any stdio MCP client
+- [Tools](https://nirholas.github.io/robinhood-chain-mcp/tools.html): every tool and parameter, generated from the registered schemas
+- [Safety model](https://nirholas.github.io/robinhood-chain-mcp/safety.html): kill switch, eligibility gate, spend caps, confirm gate
+- [README](https://github.com/nirholas/robinhood-chain-mcp/blob/main/README.md): install, environment reference and FAQ
+- [AGENTS.md](https://github.com/nirholas/robinhood-chain-mcp/blob/main/AGENTS.md): build, test and layout for coding agents
+
+## Source
+
+- [GitHub](https://github.com/nirholas/robinhood-chain-mcp)
+- [npm](https://www.npmjs.com/package/hood-mcp)
+- [hoodchain SDK](https://github.com/nirholas/robinhood-chain-sdk): the base SDK hood-mcp builds on

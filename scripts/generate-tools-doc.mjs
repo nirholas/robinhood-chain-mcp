@@ -78,8 +78,18 @@ async function main() {
   const ledger = new SpendLedger(config)
   const tradingTools = await listTools((s) => registerTradingTools(s, hoodTrading, config, ledger))
 
-  const html = `<title>Tools — hood-mcp</title>
-<meta name="description" content="Full tool reference for hood-mcp, generated from the servers' live registered schemas." />
+  const pageTitle = `hood-mcp tools: ${dataTools.length} data tools and ${tradingTools.length} trading tools`
+  const html = `<title>${pageTitle}</title>
+<meta name="description" content="Tool reference for hood-mcp and hood-mcp-trading on Robinhood Chain, generated from the servers' registered schemas.">
+<link rel="canonical" href="https://nirholas.github.io/robinhood-chain-mcp/tools.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="hood-mcp">
+<meta property="og:title" content="${pageTitle}">
+<meta property="og:description" content="Tool reference for the hood-mcp data and trading servers.">
+<meta property="og:url" content="https://nirholas.github.io/robinhood-chain-mcp/tools.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="${pageTitle}">
+<meta name="twitter:description" content="Tool reference for the hood-mcp data and trading servers.">
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏹</text></svg>" />
 <link rel="stylesheet" href="site.css" />
@@ -92,7 +102,7 @@ async function main() {
       <a href="install.html">Install</a>
       <a href="tools.html" aria-current="page">Tools</a>
       <a href="safety.html">Safety model</a>
-      <a href="https://github.com/nirholas/hood-mcp">GitHub</a>
+      <a href="https://github.com/nirholas/robinhood-chain-mcp">GitHub</a>
     </div>
   </div>
 </nav>

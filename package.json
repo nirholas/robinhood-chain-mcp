@@ -15,7 +15,13 @@
     "uniswap",
     "ai-agents",
     "claude",
-    "cursor"
+    "cursor",
+    "mcp-server",
+    "hood-mcp",
+    "hoodchain",
+    "evm",
+    "uniswap-v3",
+    "web3"
   ],
   "license": "SEE LICENSE IN LICENSE",
   "author": "nirholas (https://x.com/nichxbt)",
@@ -60,7 +66,7 @@
     "dev:trading": "tsx src/trading-server.ts",
     "start": "node dist/data-server.js",
     "docs:tools": "tsx scripts/generate-tools-doc.mjs",
-    "test": "vitest run tests/schema.test.ts tests/trading-guards.test.ts",
+    "test": "vitest run tests/schema.test.ts tests/trading-guards.test.ts tests/version.test.ts",
     "test:live": "vitest run -c vitest.live.config.ts tests/data-client.live.test.ts --testTimeout 120000",
     "test:swap": "vitest run -c vitest.live.config.ts tests/trading-swap.live.test.ts --testTimeout 180000",
     "prepublishOnly": "npm run build && npm test"

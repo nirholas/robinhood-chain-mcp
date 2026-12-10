@@ -1,5 +1,14 @@
-<title>Safety model — hood-mcp</title>
-<meta name="description" content="How hood-mcp-trading guards every fund-moving tool call: kill switch, eligibility gate, spend caps, confirm gate." />
+<title>hood-mcp safety model: kill switch, spend caps, confirm gate</title>
+<meta name="description" content="How hood-mcp-trading guards every fund-moving tool call on Robinhood Chain: kill switch, Stock Token eligibility gate, USD spend caps and confirm gate.">
+<link rel="canonical" href="https://nirholas.github.io/robinhood-chain-mcp/safety.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="hood-mcp">
+<meta property="og:title" content="hood-mcp safety model: kill switch, spend caps, confirm gate">
+<meta property="og:description" content="The four gates in front of every fund-moving call in hood-mcp-trading.">
+<meta property="og:url" content="https://nirholas.github.io/robinhood-chain-mcp/safety.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="hood-mcp safety model: kill switch, spend caps, confirm gate">
+<meta name="twitter:description" content="The four gates in front of every fund-moving call in hood-mcp-trading.">
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏹</text></svg>" />
 <link rel="stylesheet" href="site.css" />
@@ -76,8 +85,9 @@
           <p>
             <code>execute_swap</code> and <code>transfer_usdg</code> always return a simulation
             (recipient, amount, token, minimum received, session budget remaining) on the first
-            call. <strong>Nothing is broadcast</strong> until the exact same call is repeated
-            with <code>confirm: true</code>. There is no "trust me" flag — an agent (or the
+            call. <strong>Nothing is broadcast</strong> until the call is repeated with
+            <code>confirm: true</code>. The server keeps no record of the preview, so repeat the
+            exact arguments you reviewed. There is no "trust me" flag — an agent (or the
             human behind it) sees the concrete numbers before anything moves.
           </p>
         </div>
